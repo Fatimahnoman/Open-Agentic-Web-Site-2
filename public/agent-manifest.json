@@ -3,6 +3,7 @@
   "site": "site-2-client-concierge",
   "version": "1.0.0",
   "description": "SFlyra Agent Universe (Site 2) — a client-facing concierge agent that discovers and collaborates with the SFlyra Provider Hub (Site 1) to answer service questions and create quote requests with human confirmation.",
+  "url": "https://open-agentic-web-site-2.vercel.app",
   "provider": {
     "name": "SFlyra",
     "role": "client-concierge"
@@ -15,8 +16,14 @@
     "manifest_url": "https://open-agentic-web-frontend.vercel.app/agent-manifest.json"
   },
   "allowed_peers": [
-    "https://open-agentic-web-frontend.vercel.app"
+    "https://open-agentic-web-frontend.vercel.app",
+    "https://open-agentic-web-ivory.vercel.app"
   ],
+  "peer_policy": {
+    "mode": "allowlist",
+    "deny_origins": [],
+    "note": "Allows trusted cross-site communication with SFlyra Site 1 Provider Hub and Backend API."
+  },
   "capabilities": [
     "service-discovery",
     "service-recommendation",
@@ -46,6 +53,7 @@
     }
   ],
   "contact": {
-    "website": "https://open-agentic-web-frontend.vercel.app"
+    "website": "https://open-agentic-web-site-2.vercel.app",
+    "provider_website": "https://open-agentic-web-frontend.vercel.app"
   }
 }
