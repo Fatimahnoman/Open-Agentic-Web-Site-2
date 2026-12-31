@@ -1,0 +1,51 @@
+﻿{
+  "name": "sflyra-agent-universe",
+  "site": "site-2-client-concierge",
+  "version": "1.0.0",
+  "description": "SFlyra Agent Universe (Site 2) — a client-facing concierge agent that discovers and collaborates with the SFlyra Provider Hub (Site 1) to answer service questions and create quote requests with human confirmation.",
+  "provider": {
+    "name": "SFlyra",
+    "role": "client-concierge"
+  },
+  "peer": {
+    "name": "SFlyra Provider Hub",
+    "site": "site-1-provider-hub",
+    "url": "https://open-agentic-web-frontend.vercel.app",
+    "api_url": "https://open-agentic-web-ivory.vercel.app",
+    "manifest_url": "https://open-agentic-web-frontend.vercel.app/agent-manifest.json"
+  },
+  "allowed_peers": [
+    "https://open-agentic-web-frontend.vercel.app"
+  ],
+  "capabilities": [
+    "service-discovery",
+    "service-recommendation",
+    "quote-drafting",
+    "cross-site-agent-bridge",
+    "human-confirmation-gate",
+    "byok-browser-llm"
+  ],
+  "tools": [
+    {
+      "name": "list_services",
+      "description": "Fetch live SFlyra services from Site 1 Provider API.",
+      "method": "GET",
+      "endpoint": "https://open-agentic-web-ivory.vercel.app/api/services"
+    },
+    {
+      "name": "get_service",
+      "description": "Fetch a single SFlyra service by id from Site 1 Provider API.",
+      "method": "GET",
+      "endpoint": "https://open-agentic-web-ivory.vercel.app/api/services/{id}"
+    },
+    {
+      "name": "create_quote",
+      "description": "Create a quote request on Site 1 after explicit human confirmation. Requires Idempotency-Key header.",
+      "method": "POST",
+      "endpoint": "https://open-agentic-web-ivory.vercel.app/api/quotes"
+    }
+  ],
+  "contact": {
+    "website": "https://open-agentic-web-frontend.vercel.app"
+  }
+}
